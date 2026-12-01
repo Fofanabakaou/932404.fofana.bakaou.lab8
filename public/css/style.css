@@ -1,0 +1,112 @@
+/* Mobile-first: базовые стили — для телефона, @media — для широких экранов */
+
+:root {
+  --blue: #1e3a8a;
+  --blue-light: #dbeafe;
+  --green: #15803d;
+  --orange: #b45309;
+  --red: #b91c1c;
+  --gray: #64748b;
+  --bg: #f1f5f9;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, Arial, sans-serif;
+  background: var(--bg);
+  color: #0f172a;
+  line-height: 1.4;
+}
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- Шапка ---------- */
+.topbar { background: var(--blue); color: #fff; padding: 16px; }
+.topbar h1 { margin: 0 0 12px; font-size: 1.25rem; }
+.stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.stats li { background: rgba(255,255,255,.12); border-radius: 8px; padding: 6px 10px; font-size: .9rem; }
+.stats .ok strong { color: #86efac; }
+.stats .busy strong { color: #fcd34d; }
+.stats .repair strong { color: #fca5a5; }
+
+main { padding: 16px; max-width: 1100px; margin: 0 auto; }
+
+/* ---------- Табы ---------- */
+.tabs { display: flex; gap: 4px; border-bottom: 2px solid #cbd5e1; margin-bottom: 16px; overflow-x: auto; }
+.tabs button {
+  background: none; border: 0; padding: 10px 14px; font: inherit; cursor: pointer;
+  color: var(--gray); border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap;
+}
+.tabs button[aria-selected="true"] { color: var(--blue); border-color: var(--blue); font-weight: 600; }
+
+/* ---------- Кнопки ---------- */
+button { font: inherit; }
+.primary, .secondary, .action {
+  border: 0; border-radius: 6px; padding: 8px 14px; cursor: pointer;
+}
+.primary { background: var(--blue); color: #fff; }
+.secondary { background: #e2e8f0; color: #0f172a; }
+.action { padding: 6px 10px; font-size: .85rem; background: var(--blue-light); color: var(--blue); }
+.action.danger { background: #fee2e2; color: var(--red); }
+.action.success { background: #dcfce7; color: var(--green); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #60a5fa; outline-offset: 2px; }
+
+/* ---------- Фильтры ---------- */
+.filters { display: grid; gap: 10px; margin-bottom: 16px; }
+.filters label, dialog label { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; color: var(--gray); }
+input, select {
+  font: inherit; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #0f172a;
+}
+
+/* ---------- Таблица → карточки на телефоне ---------- */
+.table { width: 100%; border-collapse: collapse; }
+.table thead { display: none; }
+.table tr {
+  display: block; background: #fff; border-radius: var(--radius);
+  box-shadow: 0 1px 3px rgba(0,0,0,.08); margin-bottom: 10px; padding: 10px 12px;
+}
+.table td { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
+.table td::before { content: attr(data-label); color: var(--gray); font-size: .85rem; }
+.table td.actions { justify-content: flex-end; flex-wrap: wrap; gap: 6px; padding-top: 8px; }
+.table td.actions::before { content: none; }
+
+/* ---------- Статусы ---------- */
+.badge { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+.badge.available { background: #dcfce7; color: var(--green); }
+.badge.in_use { background: #fef3c7; color: var(--orange); }
+.badge.maintenance { background: #fee2e2; color: var(--red); }
+
+.empty, .muted { color: var(--gray); }
+.message { padding: 10px 14px; border-radius: 8px; background: #dcfce7; color: var(--green); }
+.message.error { background: #fee2e2; color: var(--red); }
+.form-error { color: var(--red); min-height: 1.2em; margin: 0; }
+
+/* ---------- Модальные окна ---------- */
+dialog { border: 0; border-radius: var(--radius); padding: 20px; width: min(92vw, 440px); }
+dialog::backdrop { background: rgba(15, 23, 42, .5); }
+dialog h2 { margin: 0 0 12px; font-size: 1.15rem; }
+dialog form { display: grid; gap: 12px; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* ---------- Широкие экраны ---------- */
+@media (min-width: 720px) {
+  .topbar { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; }
+  .topbar h1 { margin: 0; }
+  .stats { display: flex; }
+
+  .filters { grid-template-columns: 2fr 1fr 1fr auto; align-items: end; }
+
+  .table { background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .table thead { display: table-header-group; background: #f8fafc; }
+  .table tr { display: table-row; box-shadow: none; border-radius: 0; }
+  .table th, .table td { display: table-cell; text-align: left; padding: 10px 12px; border-bottom: 1px solid #e2e8f0; }
+  .table td::before { content: none; }
+  .table td.actions { text-align: right; white-space: nowrap; }
+  .table td.actions .action { margin-left: 4px; }
+}

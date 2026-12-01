@@ -1,0 +1,18 @@
+{
+  "name": "lab8-equipment",
+  "version": "1.0.0",
+  "description": "Лабораторная работа №8, вариант 20: система учёта оборудования лаборатории (Express + SQLite)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "author": "Фофана Бакау, гр. 932404",
+  "license": "ISC",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
